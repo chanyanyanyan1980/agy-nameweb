@@ -1,0 +1,395 @@
+:root {
+  /* 暖調紙感色彩系統 */
+  --color-paper-bg: hsl(38, 28%, 94%);
+  --color-card-surface: hsl(40, 38%, 98%);
+  --color-ink-primary: hsl(30, 8%, 11%);
+  --color-ink-secondary: hsl(32, 8%, 38%);
+  --color-ink-muted: hsl(34, 9%, 54%);
+  --color-seal: hsl(8, 62%, 39%);
+  --color-seal-dark: hsl(8, 62%, 31%);
+  --color-rule: hsla(32, 16%, 20%, 0.13);
+  --color-rule-strong: hsla(32, 16%, 20%, 0.22);
+
+  /* 字體設定 */
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* 陰影與圓角 */
+  --shadow-card:
+    0 24px 60px -28px hsla(30, 20%, 14%, 0.24),
+    0 6px 18px -10px hsla(30, 18%, 16%, 0.12),
+    0 1px 0 hsla(0, 0%, 100%, 0.9) inset;
+  --shadow-card-hover:
+    0 32px 72px -28px hsla(30, 20%, 14%, 0.28),
+    0 10px 24px -10px hsla(30, 18%, 16%, 0.14),
+    0 1px 0 hsla(0, 0%, 100%, 0.95) inset;
+  --radius-card: 4px;
+
+  /* 動態 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper-bg);
+  color: var(--color-ink-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 極細緻宣紙／棉紙紋理層（純 SVG data URI，無任何照片） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(circle at 18% 12%, hsla(42, 48%, 99%, 0.72), transparent 52%),
+    radial-gradient(circle at 82% 88%, hsla(32, 24%, 86%, 0.55), transparent 54%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2rem);
+  gap: 1.75rem;
+}
+
+/* 名片主體 */
+.namecard {
+  width: 100%;
+  max-width: 780px;
+  background-color: var(--color-card-surface);
+  background-image: linear-gradient(
+    145deg,
+    hsla(42, 50%, 99%, 0.96) 0%,
+    hsla(38, 32%, 96.5%, 0.98) 100%
+  );
+  border: 1px solid hsla(32, 16%, 20%, 0.1);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 12px;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+  animation: cardReveal 0.85s var(--ease-out) both;
+}
+
+.namecard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* 內層極細壓紋框線 */
+.card-frame {
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.75rem, 5vw, 3.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 1px minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: stretch;
+}
+
+/* 左側：身份與印記 */
+.card-identity {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* 純文字朱紅印章（無圖片） */
+.seal {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--color-seal);
+  border: 1.5px solid var(--color-seal);
+  border-radius: 2px;
+  line-height: 1;
+  user-select: none;
+  box-shadow: inset 0 0 0 1px hsla(8, 62%, 39%, 0.12);
+  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+}
+
+.namecard:hover .seal {
+  background-color: var(--color-seal);
+  color: var(--color-card-surface);
+}
+
+.identity-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  color: var(--color-ink-primary);
+}
+
+.role {
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-secondary);
+}
+
+.tagline {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--color-ink-secondary);
+  max-width: 28ch;
+  text-wrap: pretty;
+}
+
+/* 中間分隔線 */
+.divider {
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-rule-strong) 18%,
+    var(--color-rule-strong) 82%,
+    transparent 100%
+  );
+}
+
+/* 右側：聯絡資訊 */
+.card-contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+  padding-top: 0.35rem;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.info-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--color-ink-muted);
+}
+
+.info-value {
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: var(--color-ink-primary);
+  word-break: break-word;
+}
+
+.email-link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-ink-primary);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-rule-strong);
+  transition: color 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+}
+
+.email-link:hover {
+  color: var(--color-seal);
+  border-bottom-color: var(--color-seal);
+}
+
+.email-link:focus-visible,
+.cta-button:focus-visible {
+  outline: 2px solid var(--color-seal);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* 行動按鈕 */
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.78rem 1.55rem;
+  background-color: var(--color-ink-primary);
+  color: var(--color-card-surface);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  border-radius: 2px;
+  border: 1px solid var(--color-ink-primary);
+  transition:
+    background-color 0.28s var(--ease-out),
+    border-color 0.28s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.cta-button:hover {
+  background-color: var(--color-seal);
+  border-color: var(--color-seal);
+}
+
+.cta-button:active {
+  transform: translateY(1px);
+}
+
+.cta-arrow {
+  transition: transform 0.28s var(--ease-out);
+}
+
+.cta-button:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+/* 頁尾低調註記 */
+.page-footer {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-muted);
+  text-align: center;
+  animation: cardReveal 0.85s 0.12s var(--ease-out) both;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 響應式：手機與窄螢幕改為單欄垂直配置 */
+@media (max-width: 680px) {
+  .namecard {
+    padding: 9px;
+  }
+
+  .card-frame {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 2rem 1.65rem;
+  }
+
+  .card-identity {
+    gap: 1.4rem;
+  }
+
+  .tagline {
+    max-width: none;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      var(--color-rule-strong) 10%,
+      var(--color-rule-strong) 90%,
+      transparent 100%
+    );
+  }
+
+  .card-contact {
+    padding-top: 0;
+    gap: 1.75rem;
+  }
+
+  .cta-button {
+    width: 100%;
+  }
+}
+
+/* 減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 列印樣式：直接列印即是一張乾淨的實體名片 */
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  body::before,
+  .page-footer,
+  .actions {
+    display: none;
+  }
+
+  .page {
+    min-height: auto;
+    padding: 0;
+  }
+
+  .namecard {
+    box-shadow: none;
+    border: 1px solid #d4cec4;
+    background: #ffffff;
+    max-width: 90mm;
+  }
+
+  .card-frame {
+    padding: 8mm;
+  }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人名片 — 聯絡方式 | abc@gmail.com</title>
+  <meta name="description" content="簡約質感個人數位名片（繁體中文），提供聯絡電郵 abc@gmail.com。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page" id="main-content">
+    <article class="namecard" id="business-card" aria-label="個人名片">
+      <!-- 裝飾用極細壓紋內框 -->
+      <div class="card-frame">
+        <!-- 左側：個人識別資訊（可自行修改姓名、印章字與簡介） -->
+        <section class="card-identity" aria-labelledby="card-name">
+          <div class="seal" aria-hidden="true">名</div>
+
+          <div class="identity-text">
+            <h1 class="name" id="card-name">陳明遠</h1>
+            <p class="role" id="card-role">數位產品設計 · 品牌顧問</p>
+          </div>
+
+          <p class="tagline" id="card-tagline">
+            以簡約而具溫度的方式，打造清晰、實用且歷久彌新的數位體驗。
+          </p>
+        </section>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <!-- 右側：聯絡資訊與行動按鈕 -->
+        <section class="card-contact" aria-label="聯絡資訊">
+          <dl class="info-list">
+            <div class="info-item">
+              <dt class="info-label">電郵聯絡</dt>
+              <dd class="info-value">
+                <a class="email-link" id="email-link" href="mailto:abc@gmail.com">
+                  abc@gmail.com
+                </a>
+              </dd>
+            </div>
+
+            <div class="info-item">
+              <dt class="info-label">所在地區</dt>
+              <dd class="info-value">香港</dd>
+            </div>
+
+            <div class="info-item">
+              <dt class="info-label">專長領域</dt>
+              <dd class="info-value">介面設計・網頁開發・視覺識別</dd>
+            </div>
+          </dl>
+
+          <div class="actions">
+            <a class="cta-button" id="send-email-btn" href="mailto:abc@gmail.com?subject=%E5%95%8F%E5%80%99%E8%88%87%E5%90%88%E4%BD%9C%E6%B4%BD%E8%AB%87">
+              <span>發送電郵</span>
+              <svg class="cta-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <footer class="page-footer">
+      <p>歡迎隨時透過電郵交流合作事宜</p>
+    </footer>
+  </main>
+</body>
+</html>
